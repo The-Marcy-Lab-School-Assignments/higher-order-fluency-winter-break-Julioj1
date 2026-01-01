@@ -46,7 +46,18 @@ const allFour = (animals) => {
 }
 // Questions 8-9 (using numbers array)
 
+const sum = (numbers) => {
+  return numbers.reduce((totalValue, currentValue) => {
+    return currentValue += totalValue;
+  },0);
+}
+
+const evenNumbers = (numbers) => {
+  return numbers.filter((number) => number % 2 === 0);
+}
+
 // Questions 10-15 (using alumni array)
+
 
 
 // Test the functions
