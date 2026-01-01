@@ -12,7 +12,38 @@ const alumni = [
 ];
 
 // Questions 1-7 (using animals array)
+const pluralize = (animals) => {
+  return animals.map((animal) => animal + 's');
+}
 
+const uppercase = (animals) => {
+  return animals.map((animal) => {
+    return animal[0].toUpperCase() + animal.substring(1);
+  })
+}
+
+const longWords = (animals) => {
+  return animals.filter((animal) => animal.length > 3);
+}
+
+const oddLength = (animals) => {
+  return animals.filter((animal) => animal.length % 2 !== 0);
+}
+
+const longToShort = (animals) => {
+  return animals.toSorted((a, b) => b.length - a.length)
+}
+
+const noVowel = (animals) => {
+  const vowels = ["a", "e", "i", "o", "u"]
+  return animals.map((animal) => {
+    return animal.replace(/[aeiou]/g, "x")
+  });
+}
+
+const allFour = (animals) => {
+  return animals.every(animal => animal.length === 4);
+}
 // Questions 8-9 (using numbers array)
 
 // Questions 10-15 (using alumni array)
