@@ -37,7 +37,7 @@ const longToShort = (animals) => {
 const noVowel = (animals) => {
   const vowels = ["a", "e", "i", "o", "u"]
   return animals.map((animal) => {
-    return animal.replace(/[aeiou]/g, "x")
+    return animal.replace(/[aeiou]/gi, "x")
   });
 }
 
@@ -58,8 +58,44 @@ const evenNumbers = (numbers) => {
 
 // Questions 10-15 (using alumni array)
 
+const oddJob = (alumni) => {
+  return alumni.filter((alumn) => alumn.job.length % 2 !== 0);
+}
 
+const updateLanguage = (alumni) => {
+  return alumni.map((alumn) => {
+    const shallow = { ...alumn };
+    if(shallow.language === "JavaScript"){
+      shallow.language = "ES6";
+    }
+    return shallow;
+  })
+}
 
+const orderedAlumni = (alumni) => {
+  return alumni.toSorted((a, b) => b.age - a.age);
+}
+
+const averageAge = (alumni) => {
+  const total = alumni.reduce((totalAge, age) => {
+    return totalAge += age.age;
+  },0)
+  const average = total / alumni.length;
+  return Math.round(average);
+}
+
+const ninetiesBabies = (alumni) => {
+  return alumni.filter((alumni) => alumni.age > 25);
+}
+
+const allUseJavaScript = (alumni) => {
+  if (alumni.every((alumni) => alumni.language === "JavaScript")
+     || alumni.length === 0){
+      return true;
+  } else {
+    return false;
+  }
+}
 // Test the functions
 console.log('=== Testing with animals array (Questions 1-7) ===');
 console.log('1. pluralize:', pluralize(animals));
